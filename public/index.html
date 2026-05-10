@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GPT Realtime Translate</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <div class="masthead">
+          <div>
+            <h1>GPT Realtime Translate</h1>
+          </div>
+          <span id="status" class="status idle">Idle</span>
+        </div>
+
+        <div class="controls">
+          <label>
+            Target
+            <select id="targetLanguage">
+              <option value="es">Spanish</option>
+              <option value="ja">Japanese</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="it">Italian</option>
+              <option value="pt">Portuguese</option>
+              <option value="ko">Korean</option>
+              <option value="zh">Chinese</option>
+              <option value="hi">Hindi</option>
+              <option value="ar">Arabic</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+
+          <div class="button-row">
+            <button id="startButton" type="button">Start</button>
+            <button id="stopButton" type="button" disabled>Stop</button>
+          </div>
+        </div>
+
+        <audio id="translatedAudio" autoplay></audio>
+
+        <div class="transcripts">
+          <section class="transcript">
+            <h2>Source</h2>
+            <p id="sourceTranscript"></p>
+          </section>
+          <section class="transcript">
+            <h2>Translation</h2>
+            <p id="outputTranscript"></p>
+          </section>
+        </div>
+
+        <pre id="events" aria-label="Events"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
